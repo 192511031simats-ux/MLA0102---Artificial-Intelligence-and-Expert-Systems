@@ -1,0 +1,57 @@
+
+import heapq
+
+# Hospital map with travel costs
+graph = {
+    "P": [("A", 2), ("C", 3)],
+    "A": [("P", 2), ("B", 2), ("D", 4)],
+    "B": [("A", 2), ("E", 2)],
+    "C": [("P", 3), ("D", 2)],
+    "D": [("C", 2), ("E", 4), ("A", 4)],
+    "E": [("B", 2), ("D", 4)]
+}
+
+# Initial and goal states
+start = "P"
+goal = "E"
+
+# Dijkstra's algorithm
+def find_route(graph, start, goal):
+    queue = [(0, start, [start])]
+    visited = set()
+
+    while queue:
+        cost, current, path = heapq.heappop(queue)
+
+        if current == goal:
+            return path, cost
+
+        if current not in visited:
+            visited.add(current)
+
+            for neighbour, distance in graph[current]:
+                if neighbour not in visited:
+                    heapq.heappush(
+                        queue,
+                        (cost + distance,
+                         neighbour,
+                         path + [neighbour])
+                    )
+
+    return None, float("inf")
+
+
+# Agent execution
+print("HOSPITAL DELIVERY AGENT")
+print("Initial State:", start)
+print("Goal State:", goal)
+
+route, cost = find_route(graph, start, goal)
+
+if route:
+    print("Selected Route:", route)
+    print("Total Path Cost:", cost)
+    print("Action: Move through selected route")
+    print("Status: Delivery Successful")
+else:
+    print("No safe route available")
